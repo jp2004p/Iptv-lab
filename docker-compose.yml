@@ -1,0 +1,27 @@
+services:
+  rtmp:
+    image: tiangolo/nginx-rtmp
+    container_name: iptv-rtmp
+    ports:
+      - "1935:1935"   # entrada RTMP
+      - "8080:8080"   # HLS + playlists via HTTP
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./playlists:/var/www/playlists:ro
+    restart: unless-stopped
+
+  canal1:
+    image: linuxserver/ffmpeg
+    container_name: iptv-canal1
+    depends_on: [rtmp]
+    volumes:
+      - ./media:/media:ro
+    # Gera um canal de teste (padrão de vídeo + tom de áudio) sem precisar de arquivo.
+    # Para usar um vídeo seu, veja o README.
+    command: >
+      -re -f lavfi -i testsrc2=size=1280x720:rate=25
+      -f lavfi -i sine=frequency=440:sample_rate=44100
+      -c:v libx264 -preset veryfast -tune zerolatency -g 50 -b:v 1500k
+      -c:a aac -b:a 128k
+      -f flv rtmp://rtmp/live/canal1
+    restart: unless-stopped

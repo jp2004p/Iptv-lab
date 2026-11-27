@@ -1,0 +1,7 @@
+# Nunca versione credenciais, playlists privadas ou resultados
+.env
+playlists/privado/
+*.csv
+relatorio_*.txt
+media/*
+!media/.gitkeep
