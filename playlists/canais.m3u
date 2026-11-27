@@ -1,0 +1,19 @@
+#EXTM3U
+
+#EXTINF:-1 group-title="Servidor próprio",Canal 1 (teste local)
+http://SEU_IP:8080/hls/canal1.m3u8
+
+#EXTINF:-1 group-title="Teste",Apple BipBop (HLS)
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+
+#EXTINF:-1 group-title="Teste",Big Buck Bunny (HLS)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+
+# ============================================================
+# ADICIONE SEUS CANAIS AQUI EMBAIXO
+# Cada canal usa 2 linhas: a #EXTINF (nome) e a URL .m3u8
+# Exemplo - TV Canção Nova (cole o link OFICIAL no lugar):
+#
+# #EXTINF:-1 group-title="Religioso",TV Canção Nova
+# https://COLE-AQUI-O-LINK-OFICIAL.m3u8
+# ============================================================
